@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service            # name used for registration in Eureka
+  datasource:
+    url: jdbc:mysql://localhost:3306/fd_user?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: gopi@1234      # CHANGE to your MySQL password
+  jpa:
+    hibernate:
+      ddl-auto: update  # auto-create/update tables from entities
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
